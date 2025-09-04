@@ -1,0 +1,30 @@
+class Country {
+    // First-level inner class
+    class State {
+        // Second-level nested inner class
+        class District {
+            void display() {
+                // Accessing all levels of class members
+                System.out.println("Hello, this is India");       // from Country
+                System.out.println("Hello, this is Tamil Nadu");  // from State
+                System.out.println("Hello, this is Chennai");     // from District
+            }
+        }
+    }
+}
+
+public class NestedInnerClassDemo {
+    public static void main(String[] args) {
+        // Step 1: Create Country object
+        Country country = new Country();
+
+        // Step 2: Create State object through Country
+        Country.State state = country.new State();
+
+        // Step 3: Create District object through State
+        Country.State.District district = state.new District();
+
+        // Step 4: Call method
+        district.display();
+    }
+}
